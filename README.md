@@ -2,16 +2,22 @@
 
 한국어 사용자와 개발자를 위한 **일회성 macOS 초기 설정 앱**입니다. `Lazyest Setup.app`에서 필요한 항목만 선택해 적용하고, 초기 설정이 끝나면 Setup 앱을 삭제할 수 있습니다.
 
-- Current version: [`1.2.1`](VERSION)
+**[Setup 1.1.0 공개판 · PKG](https://github.com/lazyest-hyun/lazyest-setup/releases/tag/v1.1.0)**　macOS 13+ · Apple Silicon
+
+릴리스의 **Assets**에서 `Lazyest-Setup-1.1.0-macOS.pkg`를 선택하세요. 설치만으로 설정이 바뀌지는 않습니다. 예를 들어 Dock을 자동으로 숨기고 싶다면 전체 설정을 바꾸지 않고 해당 항목만 고를 수 있습니다.
+
+[설치 전 확인](https://lazyest.com/setup#public-pkg) · [받은 PKG 대조하기](https://lazyest.com/mac-tools#verify)
+
+- 소스 버전 [`1.2.1`](VERSION)
 - macOS 13+
 - Apple Silicon Mac에서 검증하며 Intel Mac은 해당 기기에서 소스 빌드
 - [The Unlicense](UNLICENSE)
 
 ## 설치와 배포 상태
 
-2026년 9월 7일 기준 **1.2.1 Apple Silicon DMG**를 로컬에서 준비하고 앱·DMG의 Developer ID 서명, Apple 공증, 스테이플과 Gatekeeper 검증을 완료했습니다. 이 새 버전은 아직 공개 GitHub Release에 게시하지 않았습니다. 공개 페이지에 남아 있는 PKG는 이전 버전이며 이번 DMG와 다릅니다.
+**소스 1.2.1과 공개 PKG 1.1.0은 버전이 다릅니다.** 1.2.1 Apple Silicon DMG는 2026년 9월 7일 로컬에서 준비해 앱·DMG의 Developer ID 서명, Apple 공증, 스테이플과 Gatekeeper 검증을 완료했습니다. 이 DMG는 GitHub 릴리스에 게시하지 않았습니다.
 
-공개되면 DMG와 SHA-256 체크섬을 확인하고 앱을 `/Applications`로 옮겨 실행합니다. 지금 소스에서 설치하려면 다음 안내를 따릅니다.
+1.2.1이 필요한 개발자는 아래 소스 설치 절차를 참고하세요. 공개 PKG를 쓰는 분은 소스를 별도로 빌드할 필요가 없습니다.
 
 ## AI Agent 설치
 
@@ -108,7 +114,7 @@ Flow 릴리즈 페이지:
 
 ## 배포 패키지 준비
 
-현재 배포 경로는 아래 `DMG 패키지`입니다. 별도 PKG가 필요한 경우에만 Developer ID Application, Developer ID Installer 인증서와 Apple 공증 프로필을 모두 준비한 Mac에서 아래 선택 절차를 사용합니다. 값 자체는 저장소에 기록하지 않고 셸 환경으로 전달합니다.
+개발자가 새 배포본을 만드는 절차는 아래 `DMG 패키지`입니다. 별도 PKG가 필요한 경우에만 Developer ID Application, Developer ID Installer 인증서와 Apple 공증 프로필을 모두 준비한 Mac에서 아래 선택 절차를 사용합니다. 값 자체는 저장소에 기록하지 않고 셸 환경으로 전달합니다.
 
 ```sh
 LAZYEST_CODESIGN_IDENTITY="Developer ID Application: ..." \
@@ -179,7 +185,7 @@ DEVELOPER_DIR="/Applications/Xcode.app/Contents/Developer" \
 
 ### DMG 패키지
 
-현재 배포 형식은 DMG입니다. Developer ID Application으로 서명한 앱을 준비하면 Installer 인증서 없이 패키징할 수 있습니다. 이 명령은 앱과 DMG를 각각 Apple에 공증하고 Gatekeeper 검사를 통과한 파일 및 상대 경로 SHA-256 체크섬을 남깁니다. 공개 업로드는 수행하지 않습니다.
+개발자가 새 배포본을 만들 때 쓰는 형식은 DMG입니다. Developer ID Application으로 서명한 앱을 준비하면 Installer 인증서 없이 패키징할 수 있습니다. 이 명령은 앱과 DMG를 각각 Apple에 공증하고 Gatekeeper 검사를 통과한 파일 및 상대 경로 SHA-256 체크섬을 남깁니다. 공개 업로드는 수행하지 않습니다.
 
 ```sh
 LAZYEST_CODESIGN_IDENTITY="Developer ID Application: <publisher> (<team-id>)" \
